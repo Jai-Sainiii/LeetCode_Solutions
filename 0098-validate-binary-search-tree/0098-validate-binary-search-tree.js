@@ -18,5 +18,5 @@ var isValidBST = function(root) {
         return (solve(node.left, min, node.val) && solve(node.right, node.val, max));
     }
 
-    return solve(root);
+    return solve(root, -Infinity, Infinity);
 };
