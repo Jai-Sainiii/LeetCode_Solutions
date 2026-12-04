@@ -12,15 +12,16 @@
  * @return {number}
  */
 var kthSmallest = function(root, k) {
-    let inorder = [];
+    let count = 0, ans = -1;
     function solve(node){
         if(node === null) return;
 
         solve(node.left);
-        inorder.push(node.val);
+        count++;
+        if(count === k) ans = node.val;
         solve(node.right);
     }
     solve(root);
 
-    return inorder[k-1];
+    return ans;
 };
