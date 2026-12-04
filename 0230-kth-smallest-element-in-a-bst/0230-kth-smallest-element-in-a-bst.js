@@ -14,9 +14,11 @@
 var kthSmallest = function(root, k) {
     let inorder = [];
     function solve(node){
-        if(node.left) solve(node.left);
+        if(node === null) return;
+
+        solve(node.left);
         inorder.push(node.val);
-        if(node.right) solve(node.right);
+        solve(node.right);
     }
     solve(root);
 
