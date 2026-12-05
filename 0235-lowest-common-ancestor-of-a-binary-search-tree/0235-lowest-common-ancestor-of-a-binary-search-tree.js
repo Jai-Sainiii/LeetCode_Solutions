@@ -13,15 +13,19 @@
  * @return {TreeNode}
  */
 var lowestCommonAncestor = function(root, p, q) {
-    if(!root) return null;
+    let curr = root;
 
-    let val = root.val;
-    if(p.val < val && q.val < val){
-        return lowestCommonAncestor(root.left, p, q);
+    while(curr){
+        let val = curr.val;
+        if(p.val < val && q.val < val){
+            curr = curr.left;
+            continue;
+        }
+        if(p.val > val && q.val > val){
+            curr = curr.right;
+            continue;
+        }
+        break;
     }
-    if(p.val > val && q.val > val){
-        return lowestCommonAncestor(root.right, p, q);
-    }
-
-    return root;
+    return curr;
 };
