@@ -11,27 +11,22 @@
  */
 var BSTIterator = function(root) {
     this.stack = [];
-    function solve(node, stack){
-        while(node){
-            stack.push(node);
-            node = node.left;
-        }
-    }
-    solve(root, this.stack);
+    this.pushLeft(root);
 };
+
+BSTIterator.prototype.pushLeft = function(node) {
+    while(node){
+        this.stack.push(node);
+        node = node.left;
+    }
+}
 
 /**
  * @return {number}
  */
 BSTIterator.prototype.next = function() {
     let node = this.stack.pop();
-    if(node.right){
-        let curr = node.right;
-        while(curr){
-            this.stack.push(curr);
-            curr = curr.left;
-        }
-    }
+    this.pushLeft(node.right);
     return node.val;
 };
 
