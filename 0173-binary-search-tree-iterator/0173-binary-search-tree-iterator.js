@@ -34,7 +34,7 @@ BSTIterator.prototype.next = function() {
  * @return {boolean}
  */
 BSTIterator.prototype.hasNext = function() {
-    return this.stack.length > 0
+    return this.stack.length > 0;
 };
 
 /** 
