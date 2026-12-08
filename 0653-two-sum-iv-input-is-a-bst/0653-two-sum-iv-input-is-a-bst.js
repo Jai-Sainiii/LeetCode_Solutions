@@ -13,21 +13,47 @@
  */
 var findTarget = function(root, k) {
     if(!root.left && !root.right) return false;
-    let inorder = [];
-    function solve(node){
-        if(!node) return;
-        solve(node.left);
-        inorder.push(node.val);
-        solve(node.right);
-    }
-    solve(root);
+    let next = [];
+    let before = [];
 
-    let left = 0, right = inorder.length-1;
-    while(left < right){
-        let sum = inorder[left] + inorder[right];
-        if(sum === k) return true;
-        if(sum < k) left++;
-        else right--;
+    function push(node, flag){
+        while(node){
+            if(flag){
+                next.push(node);
+                node = node.left;
+            }else{
+                before.push(node);
+                node = node.right;
+            }
+        }
+    }
+
+    function nextPush(flag){
+        if(flag){
+            let node = next.pop();
+            let curr = node.right;
+            if(curr) {
+                push(curr, flag);
+            }
+            return node.val;
+        }else{
+            let node = before.pop();
+            let curr = node.left;
+            if(curr) {
+                push(curr, flag);
+            }
+            return node.val;
+        }
+    }
+
+    push(root, true);
+    push(root, false);
+    let i = nextPush(true);
+    let j = nextPush(false);
+    while(i !== null && j !== null && i !== j){
+        if(i + j === k) return true;
+        if((i + j) < k) i = nextPush(true);
+        else j = nextPush(false);
     }
     return false;
 };
