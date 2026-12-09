@@ -11,24 +11,30 @@
  * @return {void} Do not return anything, modify root in-place instead.
  */
 var recoverTree = function(root) {
-    let inorder = [];
-    function in_order(node){
-        if(!node) return;
-        in_order(node.left);
-        inorder.push(node.val);
-        in_order(node.right);
-    }
-    let curr = root;
-    in_order(curr);
-    inorder.sort((a,b) => a-b);
-
-    let ptr = 0;
+    let first = null, mid = null, last = null, prev = null;
     function solve(root){
         if(!root) return;
-        solve(root.left);
-        if(root.val !== inorder[ptr]) root.val = inorder[ptr];
-        ptr++;
+        solve(root.left)
+        if(prev && (root.val < prev.val)){
+            if(!first){
+                first = prev;
+                mid = root;
+            }
+            else if(!last){
+                last = root;
+            }
+        }
+        prev = root;
         solve(root.right);
     }
     solve(root);
+
+    let temp = first.val;
+    if(first && last) {
+        first.val = last.val;
+        last.val = temp;
+    }else if(first && mid){
+        first.val = mid.val;
+        mid.val = temp;
+    }
 };
