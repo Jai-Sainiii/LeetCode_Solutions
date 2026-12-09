@@ -11,16 +11,16 @@
  * @return {void} Do not return anything, modify root in-place instead.
  */
 var recoverTree = function(root) {
-    let first = null, mid = null, last = null, prev = null;
+    let first = null, last = null, prev = null;
     function solve(root){
         if(!root) return;
         solve(root.left)
         if(prev && (root.val < prev.val)){
             if(!first){
                 first = prev;
-                mid = root;
+                last = root;
             }
-            else if(!last){
+            else{
                 last = root;
             }
         }
@@ -33,8 +33,5 @@ var recoverTree = function(root) {
     if(first && last) {
         first.val = last.val;
         last.val = temp;
-    }else if(first && mid){
-        first.val = mid.val;
-        mid.val = temp;
     }
 };
