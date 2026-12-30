@@ -7,13 +7,14 @@ var numIslands = function(grid) {
     function bfs(row, col){
         vis[row][col] = 1;
         let que = [];
-        que.push([row, col])
+        que.push([row, col]);
+        let front = 0;
+        
         let delrow = [0, -1, 0, 1];
         let delcol = [-1, 0, 1, 0];
 
-        while(que.length){
-            let pos = que.shift();
-            let row = pos[0], col = pos[1];
+        while(front < que.length){
+            let [row, col] = que[front++];
 
             for(let i = 0; i <= 4; i++){
                 
