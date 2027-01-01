@@ -27,8 +27,10 @@ var orangesRotting = function(grid) {
         que.push([row, col, time+1]);
     }
 
-    while(que.length){
-        let [row, col, time] = que.shift();
+    let front = 0;
+
+    while(front < que.length){
+        let [row, col, time] = que[front++];
 
         mins = Math.max(mins, time);
 
